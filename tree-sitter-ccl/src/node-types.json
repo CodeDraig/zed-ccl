@@ -554,6 +554,10 @@
           "named": true
         },
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -563,6 +567,10 @@
         },
         {
           "type": "case_statement",
+          "named": true
+        },
+        {
+          "type": "col_statement",
           "named": true
         },
         {
@@ -646,11 +654,19 @@
           "named": true
         },
         {
+          "type": "reportwriter_assignment",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
         {
           "type": "rollback_statement",
+          "named": true
+        },
+        {
+          "type": "row_statement",
           "named": true
         },
         {
@@ -689,11 +705,19 @@
       "required": true,
       "types": [
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call_statement",
           "named": true
         },
         {
           "type": "case_statement",
+          "named": true
+        },
+        {
+          "type": "col_statement",
           "named": true
         },
         {
@@ -733,11 +757,19 @@
           "named": true
         },
         {
+          "type": "reportwriter_assignment",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
         {
           "type": "rollback_statement",
+          "named": true
+        },
+        {
+          "type": "row_statement",
           "named": true
         },
         {
@@ -1453,11 +1485,19 @@
       "required": false,
       "types": [
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call_statement",
           "named": true
         },
         {
           "type": "case_statement",
+          "named": true
+        },
+        {
+          "type": "col_statement",
           "named": true
         },
         {
@@ -1501,11 +1541,19 @@
           "named": true
         },
         {
+          "type": "reportwriter_assignment",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
         {
           "type": "rollback_statement",
+          "named": true
+        },
+        {
+          "type": "row_statement",
           "named": true
         },
         {
@@ -1544,6 +1592,10 @@
           "named": true
         },
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -1553,6 +1605,10 @@
         },
         {
           "type": "case_statement",
+          "named": true
+        },
+        {
+          "type": "col_statement",
           "named": true
         },
         {
@@ -1640,11 +1696,19 @@
           "named": true
         },
         {
+          "type": "reportwriter_assignment",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
         {
           "type": "rollback_statement",
+          "named": true
+        },
+        {
+          "type": "row_statement",
           "named": true
         },
         {
@@ -2233,11 +2297,19 @@
       "required": false,
       "types": [
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call_statement",
           "named": true
         },
         {
           "type": "case_statement",
+          "named": true
+        },
+        {
+          "type": "col_statement",
           "named": true
         },
         {
@@ -2281,11 +2353,19 @@
           "named": true
         },
         {
+          "type": "reportwriter_assignment",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
         {
           "type": "rollback_statement",
+          "named": true
+        },
+        {
+          "type": "row_statement",
           "named": true
         },
         {
@@ -2777,6 +2857,10 @@
           "named": true
         },
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -2786,6 +2870,10 @@
         },
         {
           "type": "case_statement",
+          "named": true
+        },
+        {
+          "type": "col_statement",
           "named": true
         },
         {
@@ -2881,11 +2969,19 @@
           "named": true
         },
         {
+          "type": "reportwriter_assignment",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
         {
           "type": "rollback_statement",
+          "named": true
+        },
+        {
+          "type": "row_statement",
           "named": true
         },
         {
@@ -4740,7 +4836,18 @@
   {
     "type": "selection_item",
     "named": true,
-    "fields": {},
+    "fields": {
+      "format": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "string_literal",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
       "required": true,
@@ -4811,6 +4918,10 @@
         },
         {
           "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "wildcard_projection",
           "named": true
         }
       ]
@@ -5751,6 +5862,10 @@
           "named": true
         },
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -5760,6 +5875,10 @@
         },
         {
           "type": "case_statement",
+          "named": true
+        },
+        {
+          "type": "col_statement",
           "named": true
         },
         {
@@ -5847,11 +5966,19 @@
           "named": true
         },
         {
+          "type": "reportwriter_assignment",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
         {
           "type": "rollback_statement",
+          "named": true
+        },
+        {
+          "type": "row_statement",
           "named": true
         },
         {
@@ -5879,6 +6006,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "wildcard_projection",
+    "named": true,
+    "fields": {
+      "qualifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {

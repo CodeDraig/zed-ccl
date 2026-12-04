@@ -244,15 +244,19 @@ module.exports = grammar({
 
     // Executable commands.
     _statement: ($) => choice(
+      $.if_statement,
+      $.case_statement,
+      $.for_statement,
+      $.while_statement,
+      $._statement_without_control_blocks,
+    ),
+
+    _statement_without_control_blocks: ($) => choice(
       $.set_statement,
       $.call_statement,
       $.execute_statement,
       $.return_statement,
       $.free_record_statement,
-      $.if_statement,
-      $.case_statement,
-      $.for_statement,
-      $.while_statement,
       $.goto_statement,
       $.commit_statement,
       $.rollback_statement,
@@ -295,63 +299,21 @@ module.exports = grammar({
 
     rollback_statement: ($) => kw("rollback"),
 
-    if_statement: ($) => seq(
-      kw("if"),
-      parenthesized($._expression),
-      repeat(choice($.declaration, $._statement)),
-      repeat($.elseif_clause),
-      optional($.else_clause),
-      kw("endif"),
-    ),
+    if_statement: ($) => ifBlock($, choice($.declaration, $._statement), $.elseif_clause, $.else_clause),
 
-    elseif_clause: ($) => seq(
-      kw("elseif"),
-      parenthesized($._expression),
-      repeat(choice($.declaration, $._statement)),
-    ),
+    elseif_clause: ($) => elseifBlock($, choice($.declaration, $._statement)),
 
-    else_clause: ($) => seq(
-      kw("else"),
-      repeat(choice($.declaration, $._statement)),
-    ),
+    else_clause: ($) => seq(kw("else"), repeat(choice($.declaration, $._statement))),
 
-    case_statement: ($) => seq(
-      kw("case"),
-      parenthesized($._expression),
-      repeat1($.case_arm),
-      optional($.case_else),
-      kw("endcase"),
-    ),
+    case_statement: ($) => caseBlock($, $.case_arm, $.case_else),
 
-    case_arm: ($) => seq(
-      kw("of"),
-      commaSep1($._expression),
-      ":",
-      repeat1($._statement),
-    ),
+    case_arm: ($) => caseArm($, $._statement),
 
     case_else: ($) => seq(kw("else"), optional(":"), repeat1($._statement)),
 
-    for_statement: ($) => seq(
-      kw("for"),
-      "(",
-      field("variable", $.assignable_expression),
-      "=",
-      field("start", $._expression),
-      kw("to"),
-      field("end", $._expression),
-      optional(seq(kw("by"), field("increment", $._expression))),
-      ")",
-      repeat(choice($.declaration, $._statement)),
-      kw("endfor"),
-    ),
+    for_statement: ($) => forBlock($, choice($.declaration, $._statement)),
 
-    while_statement: ($) => seq(
-      kw("while"),
-      parenthesized($._expression),
-      repeat(choice($.declaration, $._statement)),
-      kw("endwhile"),
-    ),
+    while_statement: ($) => whileBlock($, choice($.declaration, $._statement)),
 
     // SELECT and ReportWriter.
     select_statement: ($) => seq(
@@ -400,11 +362,12 @@ module.exports = grammar({
       optional($.having_clause),
     ),
 
+    // Keep the existing selection_item shape for restricted set operands.
     _embedded_select_query: ($) => seq(
       kw("select"),
       optional(kw("distinct")),
       optional($.into_clause),
-      commaSep1($.selection_item),
+      commaSep1(alias($._selection_expression, $.selection_item)),
       $.from_clause,
       optional($.where_clause),
       optional($.group_by_clause),
@@ -413,7 +376,14 @@ module.exports = grammar({
 
     into_clause: ($) => seq(kw("into"), field("destination", $._expression)),
 
-    selection_item: ($) => choice($.selection_alias, $._expression),
+    selection_item: ($) => choice(
+      $.wildcard_projection,
+      seq($._selection_expression, optional(field("format", $.string_literal))),
+    ),
+
+    _selection_expression: ($) => choice($.selection_alias, $._expression),
+
+    wildcard_projection: ($) => seq(optional(seq(field("qualifier", $.identifier), ".")), "*"),
 
     selection_alias: ($) => prec(2, seq(
       field("alias", $.identifier),
@@ -518,16 +488,59 @@ module.exports = grammar({
 
     _reportwriter_item: ($) => choice(
       $.directive,
+      $._reportwriter_command,
+      $.call_statement,
+      $._reportwriter_control_block,
+    ),
+
+    _reportwriter_command: ($) => choice(
       $.row_statement,
       $.col_statement,
       $.break_statement,
-      $.call_statement,
       $.reportwriter_assignment,
-      $.if_statement,
-      $.case_statement,
-      $.for_statement,
-      $.while_statement,
     ),
+
+    // Keep report-only commands in report bodies and preserve the public
+    // control-flow node names used by the editor queries.
+    _reportwriter_branch_statement: ($) => choice(
+      $._reportwriter_command,
+      $._statement_without_control_blocks,
+      $._reportwriter_control_block,
+    ),
+
+    _reportwriter_control_block: ($) => choice(
+      alias($._reportwriter_if, $.if_statement),
+      alias($._reportwriter_case, $.case_statement),
+      alias($._reportwriter_for, $.for_statement),
+      alias($._reportwriter_while, $.while_statement),
+    ),
+
+    _reportwriter_block_item: ($) => choice($.declaration, $._reportwriter_branch_statement),
+
+    _reportwriter_if: ($) => ifBlock(
+      $,
+      $._reportwriter_block_item,
+      alias($._reportwriter_elseif, $.elseif_clause),
+      alias($._reportwriter_else, $.else_clause),
+    ),
+
+    _reportwriter_elseif: ($) => elseifBlock($, $._reportwriter_block_item),
+
+    _reportwriter_else: ($) => seq(kw("else"), repeat($._reportwriter_block_item)),
+
+    _reportwriter_case: ($) => caseBlock(
+      $,
+      alias($._reportwriter_case_arm, $.case_arm),
+      alias($._reportwriter_case_else, $.case_else),
+    ),
+
+    _reportwriter_case_arm: ($) => caseArm($, $._reportwriter_branch_statement),
+
+    _reportwriter_case_else: ($) => seq(kw("else"), optional(":"), repeat1($._reportwriter_branch_statement)),
+
+    _reportwriter_for: ($) => forBlock($, $._reportwriter_block_item),
+
+    _reportwriter_while: ($) => whileBlock($, $._reportwriter_block_item),
 
     row_statement: ($) => seq(kw("row"), optional(choice("+", "-")), $._expression),
     col_statement: ($) => prec.right(seq(kw("col"), optional(choice("+", "-")), $._expression, optional($._expression))),
@@ -775,4 +788,47 @@ function commaSep1(rule) {
 
 function parenthesized(rule) {
   return seq("(", rule, ")");
+}
+
+function ifBlock($, item, elseifClause, elseClause) {
+  return seq(
+    kw("if"),
+    parenthesized($._expression),
+    repeat(item),
+    repeat(elseifClause),
+    optional(elseClause),
+    kw("endif"),
+  );
+}
+
+function elseifBlock($, item) {
+  return seq(kw("elseif"), parenthesized($._expression), repeat(item));
+}
+
+function caseBlock($, arm, elseArm) {
+  return seq(kw("case"), parenthesized($._expression), repeat1(arm), optional(elseArm), kw("endcase"));
+}
+
+function caseArm($, item) {
+  return seq(kw("of"), commaSep1($._expression), ":", repeat1(item));
+}
+
+function forBlock($, item) {
+  return seq(
+    kw("for"),
+    "(",
+    field("variable", $.assignable_expression),
+    "=",
+    field("start", $._expression),
+    kw("to"),
+    field("end", $._expression),
+    optional(seq(kw("by"), field("increment", $._expression))),
+    ")",
+    repeat(item),
+    kw("endfor"),
+  );
+}
+
+function whileBlock($, item) {
+  return seq(kw("while"), parenthesized($._expression), repeat(item), kw("endwhile"));
 }

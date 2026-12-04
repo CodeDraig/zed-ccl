@@ -118,3 +118,206 @@ GO
       (control_option
         (identifier))))
   (go_command))
+
+==================
+ReportWriter commands in IF branches
+==================
+
+SELECT D.SEQ
+FROM DUMMYT D
+DETAIL
+  IF (D.SEQ > 5)
+    BREAK
+  ELSEIF (D.SEQ = 5)
+    ROW + 1
+    COL 0 D.SEQ
+  ELSE
+    IF (D.SEQ > 0)
+      ROW_COUNT = D.SEQ
+    ENDIF
+  ENDIF
+WITH FORMAT
+GO
+
+---
+
+(source_file
+  (select_statement
+    (select_query
+      (selection_item
+        (member_expression
+          (identifier)
+          (identifier)))
+      (from_clause
+        (from_item
+          (table_reference
+            (qualified_identifier
+              (identifier))
+            (identifier)))))
+    (reportwriter_section
+      (detail_section
+        (if_statement
+          (comparison_expression
+            (member_expression
+              (identifier)
+              (identifier))
+            (literal
+              (integer_literal)))
+          (break_statement)
+          (elseif_clause
+            (comparison_expression
+              (member_expression
+                (identifier)
+                (identifier))
+              (literal
+                (integer_literal)))
+            (row_statement
+              (unary_expression
+                (literal
+                  (integer_literal))))
+            (col_statement
+              (literal
+                (integer_literal))
+              (member_expression
+                (identifier)
+                (identifier))))
+          (else_clause
+            (if_statement
+              (comparison_expression
+                (member_expression
+                  (identifier)
+                  (identifier))
+                (literal
+                  (integer_literal)))
+              (reportwriter_assignment
+                (assignable_expression
+                  (identifier))
+                (member_expression
+                  (identifier)
+                  (identifier))))))))
+    (select_options
+      (control_option
+        (identifier))))
+  (go_command))
+
+==================
+ReportWriter commands in CASE arms
+==================
+
+SELECT D.SEQ
+FROM DUMMYT D
+DETAIL
+  CASE (D.SEQ)
+  OF 1:
+    COL 0 D.SEQ
+  ELSE:
+    BREAK
+  ENDCASE
+WITH FORMAT
+GO
+
+---
+
+(source_file
+  (select_statement
+    (select_query
+      (selection_item
+        (member_expression
+          (identifier)
+          (identifier)))
+      (from_clause
+        (from_item
+          (table_reference
+            (qualified_identifier
+              (identifier))
+            (identifier)))))
+    (reportwriter_section
+      (detail_section
+        (case_statement
+          (member_expression
+            (identifier)
+            (identifier))
+          (case_arm
+            (literal
+              (integer_literal))
+            (col_statement
+              (literal
+                (integer_literal))
+              (member_expression
+                (identifier)
+                (identifier))))
+          (case_else
+            (break_statement)))))
+    (select_options
+      (control_option
+        (identifier))))
+  (go_command))
+
+==================
+ReportWriter IF keeps report commands inside loops
+==================
+
+SELECT D.SEQ
+FROM DUMMYT D
+DETAIL
+  FOR (I = 1 TO 2)
+    WHILE (I > 0)
+      IF (D.SEQ = I)
+        COL 0 D.SEQ
+      ENDIF
+      SET I -= 1
+    ENDWHILE
+  ENDFOR
+WITH FORMAT
+GO
+
+---
+
+(source_file
+  (select_statement
+    (select_query
+      (selection_item
+        (member_expression
+          (identifier)
+          (identifier)))
+      (from_clause
+        (from_item
+          (table_reference
+            (qualified_identifier
+              (identifier))
+            (identifier)))))
+    (reportwriter_section
+      (detail_section
+        (for_statement
+          (assignable_expression
+            (identifier))
+          (literal
+            (integer_literal))
+          (literal
+            (integer_literal))
+          (while_statement
+            (comparison_expression
+              (identifier)
+              (literal
+                (integer_literal)))
+            (if_statement
+              (comparison_expression
+                (member_expression
+                  (identifier)
+                  (identifier))
+                (identifier))
+              (col_statement
+                (literal
+                  (integer_literal))
+                (member_expression
+                  (identifier)
+                  (identifier))))
+            (set_statement
+              (assignable_expression
+                (identifier))
+              (literal
+                (integer_literal)))))))
+    (select_options
+      (control_option
+        (identifier))))
+  (go_command))

@@ -312,3 +312,77 @@ GO
         (join_clause
           (identifier)))))
   (go_command))
+
+==================
+SELECT wildcard projections
+==================
+
+SELECT *
+FROM SAMPLE_ITEM
+GO
+SELECT S.*
+FROM SAMPLE_ITEM S
+GO
+
+---
+
+(source_file
+  (select_statement
+    (select_query
+      (selection_item
+        (wildcard_projection))
+      (from_clause
+        (from_item
+          (table_reference
+            table: (qualified_identifier
+              (identifier)))))))
+  (go_command)
+  (select_statement
+    (select_query
+      (selection_item
+        (wildcard_projection
+          qualifier: (identifier)))
+      (from_clause
+        (from_item
+          (table_reference
+            table: (qualified_identifier
+              (identifier))
+            alias: (identifier))))))
+  (go_command))
+
+==================
+SELECT projection display formats
+==================
+
+SELECT S.ITEM_DATE "MM/DD/YYYY;;D",
+  TOTAL = S.ITEM_COUNT * 2 "###,##0"
+FROM SAMPLE_ITEM S
+GO
+
+---
+
+(source_file
+  (select_statement
+    (select_query
+      (selection_item
+        (member_expression
+          object: (identifier)
+          member: (identifier))
+        format: (string_literal))
+      (selection_item
+        (selection_alias
+          alias: (identifier)
+          value: (binary_expression
+            (member_expression
+              object: (identifier)
+              member: (identifier))
+            (literal
+              (integer_literal))))
+        format: (string_literal))
+      (from_clause
+        (from_item
+          (table_reference
+            table: (qualified_identifier
+              (identifier))
+            alias: (identifier))))))
+  (go_command))

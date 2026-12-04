@@ -33,3 +33,15 @@ ENDFOR
 GO
 
 ---
+
+==================
+ReportWriter BREAK stays invalid in an ordinary IF
+:error
+==================
+
+IF (VALUE > 0)
+  BREAK
+ENDIF
+GO
+
+---
