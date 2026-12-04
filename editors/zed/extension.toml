@@ -9,5 +9,5 @@ languages = ["languages/ccl"]
 
 [grammars.ccl]
 repository = "https://github.com/CodeDraig/zed-ccl"
-rev = "ad5130578c840a42fc21932e0af707d55475e6d3"
+rev = "922615b769960256132374c33dc6fdc3191eed21"
 path = "tree-sitter-ccl"
