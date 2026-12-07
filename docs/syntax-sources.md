@@ -76,6 +76,11 @@ current catalogs.
 
 ## Deliberate limits and open evidence gaps
 
+- **HELP topics:** The parser recognizes an optional topic after `%HELP` and
+  `%H`. [Using Directives](https://wiki.cerner.com/pages/viewpage.action?pageId=23339098)
+  describes topic lookup, while the [HELP command reference](https://wiki.cerner.com/pages/viewpage.action?pageId=23338314)
+  documents the bare command and menu-based topic selection. Direct topic
+  execution has not been verified in Discern Explorer.
 - **Not implemented in this release:** classes, hash maps, uncommon UAR/SQL
   package declarations, OLAP/PIVOT, uncommon DDL, execution integration, an
   LSP, formatting, and Millennium catalog validation.

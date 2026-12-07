@@ -63,3 +63,21 @@ END GO
     (goto_statement
       (identifier)))
   (go_command))
+
+==================
+Group-qualified CREATE PROGRAM header
+==================
+
+CREATE PROGRAM SYNTHETIC_REPORT:REPORT_TEAM
+  RETURN
+END GO
+
+---
+
+(source_file
+  (program_definition
+    name: (qualified_identifier
+      (identifier))
+    group: (identifier)
+    (return_statement))
+  (go_command))

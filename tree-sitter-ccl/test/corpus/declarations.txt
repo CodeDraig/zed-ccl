@@ -72,3 +72,51 @@ END
       (declaration_option))
     (return_statement
       (identifier))))
+
+==================
+Direct subroutine header with named parameters
+==================
+
+SUBROUTINE SAMPLE_NS::TRANSFORM(ITEM, SCALE)
+  RETURN(ITEM * SCALE)
+END
+
+---
+
+(source_file
+  (subroutine_definition
+    (qualified_identifier
+      (identifier)
+      (identifier))
+    (parameter_list
+      (parameter
+        (identifier))
+      (parameter
+        (identifier)))
+    (return_statement
+      (binary_expression
+        (identifier)
+        (identifier)))))
+
+==================
+Typed subroutine header with NULL parameter marker
+==================
+
+SUBROUTINE (DEFAULT_VALUE(NULL) = I4 WITH PRIVATE)
+  RETURN(0)
+END
+
+---
+
+(source_file
+  (subroutine_definition
+    (qualified_identifier
+      (identifier))
+    (parameter_list
+      (null_literal))
+    (data_type)
+    (declaration_options
+      (declaration_option))
+    (return_statement
+      (literal
+        (integer_literal)))))

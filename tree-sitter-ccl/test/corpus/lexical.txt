@@ -181,3 +181,27 @@ GO
     (directive_marker)
     (directive_name))
   (go_command))
+
+==================
+HELP topics and trailing comments
+==================
+
+%help SELECT ; a full directive with a topic
+%H CREATE PROGRAM
+%SHOW
+
+---
+
+(source_file
+  (directive
+    (directive_marker)
+    (directive_name)
+    (directive_arguments))
+  (semicolon_comment)
+  (directive
+    (directive_marker)
+    (directive_name)
+    (directive_arguments))
+  (directive
+    (directive_marker)
+    (directive_name)))

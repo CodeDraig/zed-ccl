@@ -63,9 +63,9 @@ const directiveClasses = {
     "INCLUDE", "I", "MODULE", "M", "PRINT", "P", "RUN", "R",
     "#DEFINE", "#DEF", "#IFDEF", "#IFNDEF", "#UNDEF",
   ],
-  optional: ["DISPLAY", "D", "EDIT", "E", "LEDIT", "L", "OUTPUT", "O", "TERMINAL", "T"],
+  optional: ["DISPLAY", "D", "EDIT", "E", "HELP", "H", "LEDIT", "L", "OUTPUT", "O", "TERMINAL", "T"],
   none: [
-    "BANNER", "B", "CLEAR", "C", "HELP", "H", "JOURNAL", "J",
+    "BANNER", "B", "CLEAR", "C", "JOURNAL", "J",
     "KEDIT", "K", "SHOW", "S", "VERSION", "V", "Z", "#ELSE", "#ENDIF",
   ],
 };

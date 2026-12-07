@@ -90,6 +90,7 @@ module.exports = grammar({
       kw("create"),
       kw("program"),
       field("name", $.qualified_identifier),
+      optional(seq(":", field("group", $.identifier))),
       repeat(choice(
         $.directive,
         $.label_directive,
@@ -231,16 +232,32 @@ module.exports = grammar({
 
     subroutine_definition: ($) => seq(
       kw("subroutine"),
-      "(",
-      field("name", $.qualified_identifier),
-      $.parameter_list,
-      "=",
-      field("return_type", $.data_type),
-      optional($.declaration_options),
-      ")",
+      choice(
+        $._subroutine_signature,
+        seq(
+          "(",
+          $._subroutine_signature,
+          "=",
+          field("return_type", $.data_type),
+          optional($.declaration_options),
+          ")",
+        ),
+      ),
       repeat(choice($.declaration, $.record_definition, $._statement)),
       kw("end"),
     ),
+
+    _subroutine_signature: ($) => seq(
+      field("name", $.qualified_identifier),
+      alias($._subroutine_parameters, $.parameter_list),
+    ),
+
+    _subroutine_parameters: ($) => parenthesized(optional(choice(
+      $.null_literal,
+      commaSep1(choice($.parameter, alias($._bare_parameter, $.parameter))),
+    ))),
+
+    _bare_parameter: ($) => field("name", $.identifier),
 
     // Executable commands.
     _statement: ($) => choice(
@@ -465,7 +482,10 @@ module.exports = grammar({
 
     control_option: ($) => seq(
       field("name", $.identifier),
-      optional(seq("=", field("value", $._expression))),
+      optional(choice(
+        seq("=", field("value", $._expression)),
+        parenthesized(commaSep1(field("argument", $._expression))),
+      )),
     ),
 
     reportwriter_section: ($) => choice(

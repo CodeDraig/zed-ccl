@@ -386,3 +386,42 @@ GO
               (identifier))
             alias: (identifier))))))
   (go_command))
+
+==================
+Parenthesized WITH option arguments
+==================
+
+SELECT S.ITEM_ID
+FROM SAMPLE_ITEM S
+WITH EXPAND(1, 50), MAXREC = 100, NOCOUNTER
+GO
+
+---
+
+(source_file
+  (select_statement
+    (select_query
+      (selection_item
+        (member_expression
+          object: (identifier)
+          member: (identifier)))
+      (from_clause
+        (from_item
+          (table_reference
+            table: (qualified_identifier
+              (identifier))
+            alias: (identifier)))))
+    (select_options
+      (control_option
+        name: (identifier)
+        argument: (literal
+          (integer_literal))
+        argument: (literal
+          (integer_literal)))
+      (control_option
+        name: (identifier)
+        value: (literal
+          (integer_literal)))
+      (control_option
+        name: (identifier))))
+  (go_command))
