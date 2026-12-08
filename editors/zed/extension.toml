@@ -6,6 +6,7 @@ authors = ["Thomas Jones"]
 description = "Modern Cerner Command Language support for Zed"
 repository = "https://github.com/CodeDraig/zed-ccl"
 languages = ["languages/ccl"]
+snippets = ["snippets/ccl.json"]
 
 [grammars.ccl]
 repository = "https://github.com/CodeDraig/zed-ccl"

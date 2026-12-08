@@ -1,0 +1,57 @@
+{
+  "Single-table SELECT": {
+    "prefix": "ccl-select",
+    "body": [
+      "SELECT ${1:S}.${2:ITEM_ID}",
+      "FROM ${3:SAMPLE_ITEM} ${1:S}",
+      "WHERE ${1:S}.${4:ACTIVE_IND = 1}",
+      "WITH MAXREC = ${5:100}",
+      "GO",
+      "$0"
+    ],
+    "description": "Bounded single-table CCL query"
+  },
+  "PLAN and JOIN": {
+    "prefix": "ccl-plan-join",
+    "body": [
+      "SELECT ${1:S}.${2:ITEM_ID}, ${3:D}.${4:DETAIL_ID}",
+      "FROM ${5:SAMPLE_ITEM} ${1:S}, ${6:SAMPLE_DETAIL} ${3:D}",
+      "PLAN ${1:S} WHERE ${1:S}.${7:ACTIVE_IND = 1}",
+      "JOIN ${3:D} WHERE ${3:D}.${8:ITEM_ID} = ${1:S}.${9:ITEM_ID}",
+      "WITH MAXREC = ${10:100}",
+      "GO",
+      "$0"
+    ],
+    "description": "Bounded two-table CCL query with PLAN and JOIN"
+  },
+  "Output prompt": {
+    "prefix": "ccl-prompt",
+    "body": [
+      "PROMPT \"${1:Output to File/Printer/MINE}\" = \"${2:MINE}\"",
+      "WITH OUTDEV",
+      "$0"
+    ],
+    "description": "Program output prompt bound to OUTDEV"
+  },
+  "Record list": {
+    "prefix": "ccl-record",
+    "body": [
+      "RECORD ${1:RESULTS} (",
+      "  1 ${2:ITEMS}[*]",
+      "    2 ${3:ITEM_ID} = ${4:F8}",
+      ")",
+      "$0"
+    ],
+    "description": "Record structure with a dynamic list"
+  },
+  "ReportWriter DETAIL": {
+    "prefix": "ccl-detail",
+    "body": [
+      "DETAIL",
+      "  COL ${1:0} ${2:ITEM_ID}",
+      "  ROW + 1",
+      "$0"
+    ],
+    "description": "DETAIL section for an existing SELECT"
+  }
+}
