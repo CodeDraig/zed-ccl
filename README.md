@@ -19,10 +19,8 @@ grammars: completed unsupported syntax remains visible as a Tree-sitter error.
 
 ## Install as a Zed development extension
 
-The current manifest uses Zed's local `file://` grammar repository mechanism.
-Before installing from a different checkout location, update the grammar
-repository in `editors/zed/extension.toml` to the absolute path of that clone
-and pin `rev` to the parser commit you want Zed to build.
+Clone this repository and use [the checked-in manifest](editors/zed/extension.toml)
+as-is. Zed fetches the pinned parser commit from GitHub and builds it locally.
 
 1. Open Zed or Zed Preview.
 2. Run `zed: install dev extension` from the command palette.
@@ -30,8 +28,43 @@ and pin `rev` to the parser commit you want Zed to build.
 4. Open a `.ccl` or `.prg` file and confirm that the language selector shows
    **CCL**.
 
-If the parser revision changes, reinstall the development extension so Zed
-rebuilds its ignored local grammar cache.
+After pulling an updated pin, run `zed: install dev extension` again and select
+the same `editors/zed` directory. To verify the parser checkout, run this from
+the repository root and compare the result with `rev` in the manifest.
+
+```sh
+git --git-dir=editors/zed/grammars/ccl/.git rev-parse HEAD
+```
+
+### Use a local grammar checkout
+
+To test a parser commit from a local clone, edit the `[grammars.ccl]` section of
+`editors/zed/extension.toml`:
+
+```toml
+[grammars.ccl]
+repository = "file:///absolute/path/to/zed-ccl"
+rev = "REPLACE_WITH_PARSER_COMMIT_SHA"
+path = "tree-sitter-ccl"
+```
+
+Point the URL at the root of the local Git repository. Use `git rev-parse HEAD`
+in that clone if you want its current commit. Include the generated parser files
+in the commit because Zed builds from the pinned Git revision.
+
+### Reset the cache when switching grammar sources
+
+Zed stores a grammar checkout and compiled WebAssembly file under the ignored
+`editors/zed/grammars/` directory. An existing checkout can prevent installation
+if its cached Git origin differs from the manifest URL.
+
+1. Set the new grammar source and revision in the manifest. To switch back to
+   GitHub, restore the checked-in `[grammars.ccl]` values.
+2. If `editors/zed/grammars/` exists in the checkout you install from, move the
+   entire directory aside. This clears both the `ccl/` checkout and `ccl.wasm`
+   from the install location.
+3. Run `zed: install dev extension` again and select `editors/zed`. Zed recreates
+   the cache from the new source.
 
 ## Development
 
